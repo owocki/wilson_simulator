@@ -16,11 +16,10 @@
             background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             min-height: 100vh;
             color: #e8e8e8;
-            overflow-x: hidden;
         }
 
         .container {
-            max-width: 1400px;
+            max-width: 1200px;
             margin: 0 auto;
             padding: 20px;
         }
@@ -28,7 +27,6 @@
         header {
             text-align: center;
             padding: 30px 20px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
             margin-bottom: 30px;
         }
 
@@ -55,35 +53,82 @@
             font-size: 0.9rem;
         }
 
-        .main-grid {
+        .main-content {
             display: grid;
-            grid-template-columns: 1fr 350px;
+            grid-template-columns: 1fr 320px;
             gap: 30px;
         }
 
-        @media (max-width: 1000px) {
-            .main-grid {
+        @media (max-width: 900px) {
+            .main-content {
                 grid-template-columns: 1fr;
             }
         }
 
-        .simulation-area {
-            background: rgba(0,0,0,0.3);
+        .graph-container {
+            background: rgba(0,0,0,0.4);
             border-radius: 15px;
-            padding: 20px;
+            padding: 25px;
             border: 1px solid rgba(255,255,255,0.1);
         }
 
-        #simulation-canvas {
-            width: 100%;
-            height: 500px;
-            background: radial-gradient(ellipse at center, #1a1a2e 0%, #0d0d1a 100%);
-            border-radius: 10px;
-            cursor: pointer;
+        .graph-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
         }
 
+        .graph-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .time-display {
+            font-size: 1rem;
+            color: #888;
+        }
+
+        .time-display span {
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        #graph-canvas {
+            width: 100%;
+            height: 450px;
+            background: #0a0a14;
+            border-radius: 10px;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .legend-line {
+            width: 30px;
+            height: 4px;
+            border-radius: 2px;
+        }
+
+        .legend-paleolithic { background: #e94560; }
+        .legend-medieval { background: #f39c12; }
+        .legend-technology { background: #3498db; }
+        .legend-threshold { background: repeating-linear-gradient(90deg, #e74c3c, #e74c3c 5px, transparent 5px, transparent 10px); }
+
         .controls-panel {
-            background: rgba(0,0,0,0.3);
+            background: rgba(0,0,0,0.4);
             border-radius: 15px;
             padding: 25px;
             border: 1px solid rgba(255,255,255,0.1);
@@ -91,39 +136,43 @@
 
         .control-section {
             margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .control-section:last-of-type {
+            border-bottom: none;
+            margin-bottom: 15px;
         }
 
         .control-section h3 {
-            font-size: 1.1rem;
+            font-size: 0.95rem;
             margin-bottom: 15px;
             display: flex;
             align-items: center;
             gap: 10px;
         }
 
-        .control-section h3 .icon {
-            width: 24px;
-            height: 24px;
+        .color-dot {
+            width: 12px;
+            height: 12px;
             border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
         }
 
-        .paleolithic .icon { background: #e94560; }
-        .medieval .icon { background: #f39c12; }
-        .godlike .icon { background: #3498db; }
+        .paleolithic-dot { background: #e94560; }
+        .medieval-dot { background: #f39c12; }
+        .technology-dot { background: #3498db; }
+        .threshold-dot { background: #e74c3c; }
 
         .slider-container {
-            margin-bottom: 15px;
+            margin-bottom: 12px;
         }
 
         .slider-label {
             display: flex;
             justify-content: space-between;
             margin-bottom: 5px;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             color: #aaa;
         }
 
@@ -142,43 +191,17 @@
             height: 16px;
             border-radius: 50%;
             cursor: pointer;
+            transition: transform 0.2s;
         }
 
-        .paleolithic input::-webkit-slider-thumb { background: #e94560; }
-        .medieval input::-webkit-slider-thumb { background: #f39c12; }
-        .godlike input::-webkit-slider-thumb { background: #3498db; }
-
-        .metrics {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-top: 20px;
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
         }
 
-        .metric {
-            background: rgba(255,255,255,0.05);
-            padding: 15px;
-            border-radius: 10px;
-            text-align: center;
-        }
-
-        .metric-value {
-            font-size: 1.8rem;
-            font-weight: bold;
-            margin-bottom: 5px;
-        }
-
-        .metric-label {
-            font-size: 0.75rem;
-            color: #888;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .stability { color: #2ecc71; }
-        .risk { color: #e74c3c; }
-        .progress { color: #3498db; }
-        .conflict { color: #f39c12; }
+        .paleolithic-slider::-webkit-slider-thumb { background: #e94560; }
+        .medieval-slider::-webkit-slider-thumb { background: #f39c12; }
+        .technology-slider::-webkit-slider-thumb { background: #3498db; }
+        .threshold-slider::-webkit-slider-thumb { background: #e74c3c; }
 
         .buttons {
             display: flex;
@@ -188,17 +211,17 @@
 
         button {
             flex: 1;
-            padding: 12px 20px;
+            padding: 14px 20px;
             border: none;
             border-radius: 8px;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             cursor: pointer;
             transition: all 0.3s ease;
             font-weight: 600;
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, #e94560, #c73659);
+            background: linear-gradient(135deg, #3498db, #2980b9);
             color: white;
         }
 
@@ -212,50 +235,69 @@
             box-shadow: 0 5px 20px rgba(0,0,0,0.3);
         }
 
-        .event-log {
-            margin-top: 20px;
-            max-height: 150px;
-            overflow-y: auto;
-            background: rgba(0,0,0,0.3);
-            border-radius: 8px;
-            padding: 10px;
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
         }
 
-        .event {
-            font-size: 0.8rem;
-            padding: 5px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-            display: flex;
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
             gap: 10px;
+            margin-top: 20px;
         }
 
-        .event-time {
-            color: #666;
-            min-width: 50px;
+        .stat {
+            background: rgba(255,255,255,0.05);
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
         }
 
-        .event-positive { color: #2ecc71; }
-        .event-negative { color: #e74c3c; }
-        .event-neutral { color: #f39c12; }
-
-        .legend {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            margin-top: 15px;
-            font-size: 0.85rem;
+        .stat-value {
+            font-size: 1.4rem;
+            font-weight: bold;
         }
 
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
+        .stat-label {
+            font-size: 0.7rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 3px;
         }
 
-        .legend-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
+        .resets-value { color: #e74c3c; }
+        .gap-value { color: #f39c12; }
+        .max-gap-value { color: #9b59b6; }
+        .years-value { color: #2ecc71; }
+
+        .collapse-alert {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: rgba(231, 76, 60, 0.95);
+            padding: 40px 60px;
+            border-radius: 20px;
+            text-align: center;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+
+        .collapse-alert.show {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .collapse-alert h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .collapse-alert p {
+            font-size: 1.1rem;
+            opacity: 0.9;
         }
 
         .insight-panel {
@@ -263,65 +305,51 @@
             background: rgba(255,255,255,0.05);
             border-radius: 15px;
             padding: 25px;
-            border-left: 4px solid #e94560;
+            border-left: 4px solid #f39c12;
         }
 
         .insight-panel h3 {
-            margin-bottom: 15px;
-            color: #e94560;
+            margin-bottom: 12px;
+            color: #f39c12;
+            font-size: 1rem;
         }
 
         .insight-panel p {
             line-height: 1.7;
             color: #bbb;
-            font-size: 0.95rem;
-        }
-
-        .era-indicator {
-            text-align: center;
-            margin-bottom: 20px;
-            padding: 15px;
-            background: rgba(255,255,255,0.05);
-            border-radius: 10px;
-        }
-
-        .era-name {
-            font-size: 1.2rem;
-            font-weight: bold;
-            margin-bottom: 5px;
-        }
-
-        .era-year {
             font-size: 0.9rem;
+        }
+
+        .speed-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+            font-size: 0.85rem;
             color: #888;
         }
 
-        .tech-bar {
-            height: 8px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 4px;
-            margin-top: 10px;
-            overflow: hidden;
+        .speed-control input {
+            width: 100px;
         }
 
-        .tech-progress {
-            height: 100%;
-            background: linear-gradient(90deg, #e94560, #f39c12, #3498db);
-            border-radius: 4px;
-            transition: width 0.5s ease;
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
         }
 
-        ::-webkit-scrollbar {
-            width: 6px;
+        .toggle-container input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #e74c3c;
         }
 
-        ::-webkit-scrollbar-track {
-            background: rgba(0,0,0,0.2);
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: rgba(255,255,255,0.2);
-            border-radius: 3px;
+        .toggle-label {
+            font-size: 0.85rem;
+            color: #ccc;
         }
     </style>
 </head>
@@ -333,166 +361,134 @@
             <p class="quote-author">— Edward O. Wilson (1929–2021)</p>
         </header>
 
-        <div class="main-grid">
-            <div class="simulation-area">
-                <div class="era-indicator">
-                    <div class="era-name" id="era-name">The Dawn</div>
-                    <div class="era-year" id="era-year">Year 0</div>
-                    <div class="tech-bar">
-                        <div class="tech-progress" id="tech-bar" style="width: 0%"></div>
-                    </div>
+        <div class="main-content">
+            <div class="graph-container">
+                <div class="graph-header">
+                    <div class="graph-title">Capability Over Time</div>
+                    <div class="time-display">Year: <span id="current-year">0</span></div>
                 </div>
-                <canvas id="simulation-canvas"></canvas>
+                <canvas id="graph-canvas"></canvas>
                 <div class="legend">
                     <div class="legend-item">
-                        <div class="legend-dot" style="background: #e94560"></div>
-                        <span>Tribe A</span>
+                        <div class="legend-line legend-paleolithic"></div>
+                        <span>Paleolithic Emotions</span>
                     </div>
                     <div class="legend-item">
-                        <div class="legend-dot" style="background: #3498db"></div>
-                        <span>Tribe B</span>
+                        <div class="legend-line legend-medieval"></div>
+                        <span>Medieval Institutions</span>
                     </div>
                     <div class="legend-item">
-                        <div class="legend-dot" style="background: #2ecc71"></div>
-                        <span>Cooperation</span>
+                        <div class="legend-line legend-technology"></div>
+                        <span>God-like Technology</span>
                     </div>
                     <div class="legend-item">
-                        <div class="legend-dot" style="background: #f39c12"></div>
-                        <span>Institution</span>
+                        <div class="legend-line legend-threshold"></div>
+                        <span>Collapse Threshold</span>
                     </div>
                 </div>
             </div>
 
             <div class="controls-panel">
-                <div class="control-section paleolithic">
-                    <h3><span class="icon">🧠</span> Paleolithic Emotions</h3>
+                <div class="control-section">
+                    <h3><span class="color-dot paleolithic-dot"></span> Paleolithic Emotions</h3>
                     <div class="slider-container">
                         <div class="slider-label">
-                            <span>Tribalism</span>
-                            <span id="tribalism-val">50%</span>
+                            <span>Growth Rate</span>
+                            <span id="paleo-rate-val">0.01x</span>
                         </div>
-                        <input type="range" id="tribalism" min="0" max="100" value="50">
+                        <input type="range" class="paleolithic-slider" id="paleo-rate" min="0" max="100" value="1">
                     </div>
-                    <div class="slider-container">
-                        <div class="slider-label">
-                            <span>Fear Response</span>
-                            <span id="fear-val">50%</span>
-                        </div>
-                        <input type="range" id="fear" min="0" max="100" value="50">
-                    </div>
-                    <div class="slider-container">
-                        <div class="slider-label">
-                            <span>Status Seeking</span>
-                            <span id="status-val">50%</span>
-                        </div>
-                        <input type="range" id="status" min="0" max="100" value="50">
-                    </div>
+                    <p style="font-size: 0.75rem; color: #888; margin-top: 5px;">Our brains evolved 300,000 years ago. They don't change much.</p>
                 </div>
 
-                <div class="control-section medieval">
-                    <h3><span class="icon">🏛️</span> Medieval Institutions</h3>
+                <div class="control-section">
+                    <h3><span class="color-dot medieval-dot"></span> Medieval Institutions</h3>
                     <div class="slider-container">
                         <div class="slider-label">
-                            <span>Institutional Strength</span>
-                            <span id="institution-val">50%</span>
+                            <span>Growth Rate</span>
+                            <span id="medieval-rate-val">0.50x</span>
                         </div>
-                        <input type="range" id="institution" min="0" max="100" value="50">
+                        <input type="range" class="medieval-slider" id="medieval-rate" min="0" max="200" value="50">
                     </div>
-                    <div class="slider-container">
-                        <div class="slider-label">
-                            <span>Adaptability</span>
-                            <span id="adaptability-val">30%</span>
-                        </div>
-                        <input type="range" id="adaptability" min="0" max="100" value="30">
-                    </div>
+                    <p style="font-size: 0.75rem; color: #888; margin-top: 5px;">Laws, governments, and social systems adapt slowly.</p>
                 </div>
 
-                <div class="control-section godlike">
-                    <h3><span class="icon">⚡</span> God-like Technology</h3>
+                <div class="control-section">
+                    <h3><span class="color-dot technology-dot"></span> God-like Technology</h3>
                     <div class="slider-container">
                         <div class="slider-label">
-                            <span>Tech Growth Rate</span>
-                            <span id="techgrowth-val">70%</span>
+                            <span>Growth Rate (Exponential)</span>
+                            <span id="tech-rate-val">2.00x</span>
                         </div>
-                        <input type="range" id="techgrowth" min="0" max="100" value="70">
+                        <input type="range" class="technology-slider" id="tech-rate" min="100" max="500" value="200">
                     </div>
-                    <div class="slider-container">
-                        <div class="slider-label">
-                            <span>Tech Destructive Potential</span>
-                            <span id="destructive-val">50%</span>
-                        </div>
-                        <input type="range" id="destructive" min="0" max="100" value="50">
-                    </div>
+                    <p style="font-size: 0.75rem; color: #888; margin-top: 5px;">Technology grows exponentially, doubling repeatedly.</p>
                 </div>
 
-                <div class="metrics">
-                    <div class="metric">
-                        <div class="metric-value stability" id="stability">100</div>
-                        <div class="metric-label">Stability</div>
+                <div class="control-section">
+                    <h3><span class="color-dot threshold-dot"></span> Collapse Settings</h3>
+                    <label class="toggle-container">
+                        <input type="checkbox" id="collapse-enabled">
+                        <span class="toggle-label">Enable societal collapse</span>
+                    </label>
+                    <div class="slider-container collapse-settings" style="margin-top: 12px; opacity: 0.4;">
+                        <div class="slider-label">
+                            <span>Max Gap Before Reset</span>
+                            <span id="threshold-val">50</span>
+                        </div>
+                        <input type="range" class="threshold-slider" id="threshold" min="10" max="100" value="50" disabled>
                     </div>
-                    <div class="metric">
-                        <div class="metric-value risk" id="risk">0</div>
-                        <div class="metric-label">Catastrophe Risk</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-value progress" id="tech-level">1</div>
-                        <div class="metric-label">Tech Level</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-value conflict" id="conflicts">0</div>
-                        <div class="metric-label">Conflicts</div>
-                    </div>
+                    <p style="font-size: 0.75rem; color: #888; margin-top: 5px;">When enabled, society resets if the gap grows too large.</p>
                 </div>
 
                 <div class="buttons">
-                    <button class="btn-primary" id="start-btn">Start</button>
+                    <button class="btn-primary" id="simulate-btn">Simulate</button>
                     <button class="btn-secondary" id="reset-btn">Reset</button>
                 </div>
 
-                <div class="event-log" id="event-log">
-                    <div class="event">
-                        <span class="event-time">0</span>
-                        <span class="event-neutral">Simulation ready...</span>
+                <div class="speed-control">
+                    <span>Speed:</span>
+                    <input type="range" id="speed" min="1" max="10" value="5">
+                    <span id="speed-val">5x</span>
+                </div>
+
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-value resets-value" id="resets">0</div>
+                        <div class="stat-label">Collapses</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value gap-value" id="current-gap">0</div>
+                        <div class="stat-label">Current Gap</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value max-gap-value" id="max-gap">0</div>
+                        <div class="stat-label">Max Gap</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value years-value" id="years-survived">0</div>
+                        <div class="stat-label">Years Survived</div>
                     </div>
                 </div>
             </div>
         </div>
 
         <div class="insight-panel">
-            <h3>Understanding the Paradox</h3>
+            <h3>The Divergence Problem</h3>
             <p id="insight-text">
-                This simulation models the fundamental tension in human civilization. Our brains evolved for small tribal groups on the African savanna—wired for immediate threats, in-group loyalty, and status competition. Our institutions—governments, laws, economies—were largely designed in an era of horses, swords, and local communities. But our technology now gives us godlike powers: nuclear weapons, artificial intelligence, genetic engineering, and global communication networks. Watch as these three forces interact, and observe how the gap between emotional drives, institutional capacity, and technological power creates both opportunity and existential risk.
+                Human emotional hardware is essentially frozen—our limbic system responds to social media the same way it responded to tribal conflicts 100,000 years ago. Our institutions (nations, laws, religions) were designed in the medieval period and adapt slowly through deliberation and consensus. But technology follows exponential curves, doubling in power every few years. The simulator shows what happens when these three curves diverge: eventually the gap becomes unsustainable and society "resets"—through war, collapse, or catastrophe. The question for humanity: can we adapt our institutions fast enough, or develop wisdom to match our power?
             </p>
         </div>
     </div>
 
+    <div class="collapse-alert" id="collapse-alert">
+        <h2>SOCIETAL COLLAPSE</h2>
+        <p>The gap between capability and wisdom grew too large.</p>
+    </div>
+
     <script>
-        // Simulation State
-        const state = {
-            running: false,
-            year: 0,
-            techLevel: 1,
-            stability: 100,
-            risk: 0,
-            conflicts: 0,
-            agents: [],
-            institutions: [],
-            events: []
-        };
-
-        // Parameters
-        const params = {
-            tribalism: 50,
-            fear: 50,
-            status: 50,
-            institution: 50,
-            adaptability: 30,
-            techgrowth: 70,
-            destructive: 50
-        };
-
         // Canvas setup
-        const canvas = document.getElementById('simulation-canvas');
+        const canvas = document.getElementById('graph-canvas');
         const ctx = canvas.getContext('2d');
 
         function resizeCanvas() {
@@ -501,357 +497,217 @@
             canvas.height = rect.height * window.devicePixelRatio;
             ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
         }
-
         resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            draw();
+        });
 
-        // Agent class
-        class Agent {
-            constructor(tribe) {
-                this.tribe = tribe;
-                this.x = Math.random() * canvas.width / window.devicePixelRatio;
-                this.y = Math.random() * canvas.height / window.devicePixelRatio;
-                this.vx = (Math.random() - 0.5) * 2;
-                this.vy = (Math.random() - 0.5) * 2;
-                this.fear = 0;
-                this.aggression = 0;
-                this.cooperation = 0;
-                this.size = 4 + Math.random() * 3;
+        // State
+        const state = {
+            running: false,
+            year: 0,
+            resets: 0,
+            maxGap: 0,
+            yearsSurvived: 0,
+            bestRun: 0,
+            history: {
+                paleolithic: [],
+                medieval: [],
+                technology: []
             }
+        };
 
-            update(agents, width, height) {
-                // Paleolithic emotions affect behavior
-                const tribalism = params.tribalism / 100;
-                const fearResponse = params.fear / 100;
-                const statusSeeking = params.status / 100;
+        // Parameters
+        const params = {
+            paleoRate: 0.01,
+            medievalRate: 0.5,
+            techRate: 2.0,
+            threshold: 50,
+            speed: 5,
+            collapseEnabled: false
+        };
 
-                // Find nearby agents
-                let sameTribes = 0;
-                let otherTribes = 0;
-                let nearbyThreat = false;
+        // Current values
+        let paleolithicValue = 10;
+        let medievalValue = 10;
+        let technologyValue = 10;
 
-                agents.forEach(other => {
-                    if (other === this) return;
-                    const dx = other.x - this.x;
-                    const dy = other.y - this.y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
+        // Slider listeners
+        document.getElementById('paleo-rate').addEventListener('input', (e) => {
+            params.paleoRate = e.target.value / 100;
+            document.getElementById('paleo-rate-val').textContent = params.paleoRate.toFixed(2) + 'x';
+        });
 
-                    if (dist < 50) {
-                        if (other.tribe === this.tribe) {
-                            sameTribes++;
-                            // Flock with same tribe
-                            this.vx += dx * 0.001 * tribalism;
-                            this.vy += dy * 0.001 * tribalism;
-                        } else {
-                            otherTribes++;
-                            nearbyThreat = true;
-                            // Fear/aggression toward other tribe
-                            if (Math.random() < fearResponse) {
-                                this.vx -= dx * 0.002;
-                                this.vy -= dy * 0.002;
-                            } else if (Math.random() < statusSeeking * state.techLevel * 0.1) {
-                                this.vx += dx * 0.003;
-                                this.vy += dy * 0.003;
-                                this.aggression = Math.min(1, this.aggression + 0.1);
-                            }
-                        }
-                    }
-                });
+        document.getElementById('medieval-rate').addEventListener('input', (e) => {
+            params.medievalRate = e.target.value / 100;
+            document.getElementById('medieval-rate-val').textContent = params.medievalRate.toFixed(2) + 'x';
+        });
 
-                this.fear = nearbyThreat ? Math.min(1, this.fear + 0.1) : Math.max(0, this.fear - 0.05);
-                this.cooperation = sameTribes > 2 ? Math.min(1, this.cooperation + 0.05) : Math.max(0, this.cooperation - 0.02);
+        document.getElementById('tech-rate').addEventListener('input', (e) => {
+            params.techRate = e.target.value / 100;
+            document.getElementById('tech-rate-val').textContent = params.techRate.toFixed(2) + 'x';
+        });
 
-                // Apply velocity with some randomness
-                this.vx += (Math.random() - 0.5) * 0.5;
-                this.vy += (Math.random() - 0.5) * 0.5;
+        document.getElementById('threshold').addEventListener('input', (e) => {
+            params.threshold = parseInt(e.target.value);
+            document.getElementById('threshold-val').textContent = params.threshold;
+        });
 
-                // Damping
-                this.vx *= 0.98;
-                this.vy *= 0.98;
+        document.getElementById('speed').addEventListener('input', (e) => {
+            params.speed = parseInt(e.target.value);
+            document.getElementById('speed-val').textContent = params.speed + 'x';
+        });
 
-                // Speed limit increases with tech
-                const maxSpeed = 2 + state.techLevel * 0.5;
-                const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
-                if (speed > maxSpeed) {
-                    this.vx = (this.vx / speed) * maxSpeed;
-                    this.vy = (this.vy / speed) * maxSpeed;
-                }
-
-                // Move
-                this.x += this.vx;
-                this.y += this.vy;
-
-                // Boundary wrap
-                if (this.x < 0) this.x = width;
-                if (this.x > width) this.x = 0;
-                if (this.y < 0) this.y = height;
-                if (this.y > height) this.y = 0;
+        document.getElementById('collapse-enabled').addEventListener('change', (e) => {
+            params.collapseEnabled = e.target.checked;
+            const collapseSettings = document.querySelector('.collapse-settings');
+            const thresholdSlider = document.getElementById('threshold');
+            if (params.collapseEnabled) {
+                collapseSettings.style.opacity = '1';
+                thresholdSlider.disabled = false;
+            } else {
+                collapseSettings.style.opacity = '0.4';
+                thresholdSlider.disabled = true;
             }
+        });
 
-            draw(ctx) {
-                const baseColor = this.tribe === 0 ? [233, 69, 96] : [52, 152, 219];
+        // Calculate values at a given year
+        function calculateValues(year) {
+            // Paleolithic: nearly flat, very slow linear growth
+            const paleo = 10 + (year * params.paleoRate * 0.1);
 
-                // Glow effect for aggression/fear
-                if (this.aggression > 0.3 || this.fear > 0.5) {
-                    ctx.beginPath();
-                    ctx.arc(this.x, this.y, this.size * 2, 0, Math.PI * 2);
-                    ctx.fillStyle = this.aggression > this.fear
-                        ? `rgba(255, 100, 100, ${this.aggression * 0.3})`
-                        : `rgba(255, 200, 100, ${this.fear * 0.3})`;
-                    ctx.fill();
-                }
+            // Medieval: slow linear/logarithmic growth
+            const medieval = 10 + (year * params.medievalRate * 0.3) + Math.log(year + 1) * params.medievalRate * 2;
 
-                // Cooperation indicator
-                if (this.cooperation > 0.5) {
-                    ctx.beginPath();
-                    ctx.arc(this.x, this.y, this.size * 1.8, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(46, 204, 113, ${this.cooperation * 0.3})`;
-                    ctx.fill();
-                }
+            // Technology: exponential growth
+            const tech = 10 * Math.pow(1 + (params.techRate * 0.01), year * 0.1);
 
-                // Main body
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fillStyle = `rgb(${baseColor[0]}, ${baseColor[1]}, ${baseColor[2]})`;
-                ctx.fill();
-            }
+            return { paleo, medieval, tech };
         }
 
-        // Institution class
-        class Institution {
-            constructor(x, y) {
-                this.x = x;
-                this.y = y;
-                this.strength = params.institution / 100;
-                this.radius = 60 + this.strength * 40;
-                this.effectiveness = 1;
-            }
-
-            update() {
-                // Institutions slowly adapt (or fail to)
-                const adaptRate = params.adaptability / 1000;
-                const techPressure = state.techLevel / 10;
-
-                // Tech outpacing institutions degrades effectiveness
-                this.effectiveness = Math.max(0.1, this.effectiveness - (techPressure - this.strength) * 0.001);
-                this.effectiveness += adaptRate * (1 - this.effectiveness);
-
-                this.strength = params.institution / 100;
-                this.radius = 60 + this.strength * 40;
-            }
-
-            draw(ctx) {
-                // Institutional zone of influence
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(243, 156, 18, ${0.1 * this.effectiveness})`;
-                ctx.fill();
-                ctx.strokeStyle = `rgba(243, 156, 18, ${0.3 * this.effectiveness})`;
-                ctx.lineWidth = 2;
-                ctx.stroke();
-
-                // Institution center
-                ctx.beginPath();
-                ctx.rect(this.x - 8, this.y - 8, 16, 16);
-                ctx.fillStyle = `rgba(243, 156, 18, ${0.5 + this.effectiveness * 0.5})`;
-                ctx.fill();
-            }
-
-            containsAgent(agent) {
-                const dx = agent.x - this.x;
-                const dy = agent.y - this.y;
-                return Math.sqrt(dx * dx + dy * dy) < this.radius;
-            }
-        }
-
-        // Initialize
-        function init() {
-            state.agents = [];
-            state.institutions = [];
-            state.year = 0;
-            state.techLevel = 1;
-            state.stability = 100;
-            state.risk = 0;
-            state.conflicts = 0;
-            state.events = [];
-
-            const width = canvas.width / window.devicePixelRatio;
-            const height = canvas.height / window.devicePixelRatio;
-
-            // Create agents in two tribes
-            for (let i = 0; i < 40; i++) {
-                state.agents.push(new Agent(0));
-            }
-            for (let i = 0; i < 40; i++) {
-                state.agents.push(new Agent(1));
-            }
-
-            // Create institutions
-            state.institutions.push(new Institution(width * 0.25, height * 0.5));
-            state.institutions.push(new Institution(width * 0.75, height * 0.5));
-            state.institutions.push(new Institution(width * 0.5, height * 0.3));
-
-            logEvent('Civilization begins...', 'neutral');
-        }
-
-        // Event logging
-        function logEvent(message, type = 'neutral') {
-            const log = document.getElementById('event-log');
-            const event = document.createElement('div');
-            event.className = 'event';
-            event.innerHTML = `
-                <span class="event-time">${state.year}</span>
-                <span class="event-${type}">${message}</span>
-            `;
-            log.insertBefore(event, log.firstChild);
-            if (log.children.length > 20) {
-                log.removeChild(log.lastChild);
-            }
-        }
-
-        // Era names
-        function getEraName(techLevel) {
-            if (techLevel < 2) return 'The Dawn';
-            if (techLevel < 4) return 'Agricultural Age';
-            if (techLevel < 6) return 'Classical Era';
-            if (techLevel < 8) return 'Medieval Period';
-            if (techLevel < 10) return 'Renaissance';
-            if (techLevel < 15) return 'Industrial Revolution';
-            if (techLevel < 25) return 'Atomic Age';
-            if (techLevel < 40) return 'Information Age';
-            if (techLevel < 60) return 'AI Era';
-            return 'Singularity Approaches';
-        }
-
-        // Main simulation update
+        // Update simulation
         function update() {
             if (!state.running) return;
 
-            const width = canvas.width / window.devicePixelRatio;
-            const height = canvas.height / window.devicePixelRatio;
+            for (let i = 0; i < params.speed; i++) {
+                state.year++;
 
-            state.year++;
+                const values = calculateValues(state.year);
+                paleolithicValue = values.paleo;
+                medievalValue = values.medieval;
+                technologyValue = values.tech;
 
-            // Technology grows exponentially
-            const techGrowth = 1 + (params.techgrowth / 10000) * Math.log(state.techLevel + 1);
-            state.techLevel *= techGrowth;
+                // Store history
+                state.history.paleolithic.push(paleolithicValue);
+                state.history.medieval.push(medievalValue);
+                state.history.technology.push(technologyValue);
 
-            // Update institutions
-            state.institutions.forEach(inst => inst.update());
-
-            // Count institutional effectiveness
-            let avgInstitutionalControl = 0;
-            state.institutions.forEach(inst => {
-                avgInstitutionalControl += inst.effectiveness;
-            });
-            avgInstitutionalControl /= state.institutions.length;
-
-            // Update agents
-            state.agents.forEach(agent => {
-                agent.update(state.agents, width, height);
-
-                // Institutions moderate behavior
-                state.institutions.forEach(inst => {
-                    if (inst.containsAgent(agent)) {
-                        agent.aggression *= (1 - inst.effectiveness * 0.1);
-                        agent.fear *= (1 - inst.effectiveness * 0.05);
-                    }
-                });
-            });
-
-            // Detect conflicts
-            let newConflicts = 0;
-            state.agents.forEach((a, i) => {
-                state.agents.slice(i + 1).forEach(b => {
-                    if (a.tribe !== b.tribe) {
-                        const dx = a.x - b.x;
-                        const dy = a.y - b.y;
-                        const dist = Math.sqrt(dx * dx + dy * dy);
-                        if (dist < 15 && a.aggression > 0.5 && b.aggression > 0.5) {
-                            newConflicts++;
-                            // Conflict damage scales with tech
-                            const damage = state.techLevel * params.destructive / 500;
-                            state.stability -= damage;
-                        }
-                    }
-                });
-            });
-
-            if (newConflicts > 0) {
-                state.conflicts += newConflicts;
-            }
-
-            // Calculate risk
-            const institutionGap = (state.techLevel / 10) - avgInstitutionalControl;
-            const emotionalPressure = (params.tribalism + params.fear + params.status) / 300;
-            state.risk = Math.min(100, Math.max(0,
-                institutionGap * 10 * emotionalPressure * (params.destructive / 50)
-            ));
-
-            // Stability recovery from institutions
-            state.stability += avgInstitutionalControl * 0.1;
-            state.stability = Math.min(100, Math.max(0, state.stability));
-
-            // Random events based on conditions
-            if (Math.random() < 0.01) {
-                if (state.risk > 70 && state.techLevel > 20) {
-                    logEvent('Nuclear crisis narrowly averted', 'negative');
-                    state.stability -= 10;
-                } else if (state.risk > 50 && state.techLevel > 10) {
-                    logEvent('International tensions rising', 'negative');
-                } else if (avgInstitutionalControl > 0.7 && Math.random() < 0.3) {
-                    logEvent('New cooperation treaty signed', 'positive');
-                    state.stability += 5;
-                } else if (state.techLevel > 30 && Math.random() < 0.2) {
-                    logEvent('Breakthrough in AI development', 'neutral');
-                } else if (params.tribalism > 70 && Math.random() < 0.3) {
-                    logEvent('Tribal conflict erupts', 'negative');
-                    state.conflicts += 5;
+                // Keep history manageable
+                const maxHistory = 1000;
+                if (state.history.paleolithic.length > maxHistory) {
+                    state.history.paleolithic.shift();
+                    state.history.medieval.shift();
+                    state.history.technology.shift();
                 }
+
+                // Calculate gap (max difference between any two lines)
+                const gap1 = Math.abs(technologyValue - paleolithicValue);
+                const gap2 = Math.abs(technologyValue - medievalValue);
+                const gap3 = Math.abs(medievalValue - paleolithicValue);
+                const currentGap = Math.max(gap1, gap2, gap3);
+
+                state.maxGap = Math.max(state.maxGap, currentGap);
+
+                // Check for collapse (only if enabled)
+                if (params.collapseEnabled && currentGap > params.threshold) {
+                    triggerCollapse();
+                    return;
+                }
+
+                state.yearsSurvived = state.year;
             }
 
-            // Catastrophe check
-            if (state.stability <= 0 || (state.risk > 90 && Math.random() < 0.01)) {
-                logEvent('CATASTROPHIC COLLAPSE', 'negative');
-                state.running = false;
-                document.getElementById('start-btn').textContent = 'Restart';
-            }
-
-            // Update UI
             updateUI();
         }
 
-        function updateUI() {
-            document.getElementById('stability').textContent = Math.round(state.stability);
-            document.getElementById('risk').textContent = Math.round(state.risk);
-            document.getElementById('tech-level').textContent = state.techLevel.toFixed(1);
-            document.getElementById('conflicts').textContent = state.conflicts;
-            document.getElementById('era-name').textContent = getEraName(state.techLevel);
-            document.getElementById('era-year').textContent = `Year ${state.year}`;
-            document.getElementById('tech-bar').style.width = `${Math.min(100, state.techLevel)}%`;
+        function triggerCollapse() {
+            state.resets++;
+            state.running = false;
 
-            // Color stability based on value
-            const stabilityEl = document.getElementById('stability');
-            if (state.stability > 70) stabilityEl.style.color = '#2ecc71';
-            else if (state.stability > 40) stabilityEl.style.color = '#f39c12';
-            else stabilityEl.style.color = '#e74c3c';
+            // Show alert
+            const alert = document.getElementById('collapse-alert');
+            alert.classList.add('show');
+            setTimeout(() => {
+                alert.classList.remove('show');
+            }, 2000);
 
-            // Update insight text based on state
-            updateInsight();
+            // Track best run
+            if (state.year > state.bestRun) {
+                state.bestRun = state.year;
+            }
+
+            // Reset values but keep history visible
+            state.year = 0;
+            paleolithicValue = 10;
+            medievalValue = 10;
+            technologyValue = 10;
+
+            document.getElementById('simulate-btn').textContent = 'Simulate';
+            updateUI();
+            updateInsight('collapse');
         }
 
-        function updateInsight() {
+        function resetSimulation() {
+            state.running = false;
+            state.year = 0;
+            state.resets = 0;
+            state.maxGap = 0;
+            state.yearsSurvived = 0;
+            state.history = {
+                paleolithic: [],
+                medieval: [],
+                technology: []
+            };
+
+            paleolithicValue = 10;
+            medievalValue = 10;
+            technologyValue = 10;
+
+            document.getElementById('simulate-btn').textContent = 'Simulate';
+            updateUI();
+            draw();
+            updateInsight('default');
+        }
+
+        function updateUI() {
+            document.getElementById('current-year').textContent = state.year;
+            document.getElementById('resets').textContent = state.resets;
+            document.getElementById('years-survived').textContent = state.yearsSurvived;
+            document.getElementById('max-gap').textContent = Math.round(state.maxGap);
+
+            const values = calculateValues(state.year);
+            const gap1 = Math.abs(values.tech - values.paleo);
+            const gap2 = Math.abs(values.tech - values.medieval);
+            const currentGap = Math.max(gap1, gap2);
+            document.getElementById('current-gap').textContent = Math.round(currentGap);
+
+            // Color gap based on danger level
+            const gapEl = document.getElementById('current-gap');
+            const ratio = currentGap / params.threshold;
+            if (ratio > 0.8) gapEl.style.color = '#e74c3c';
+            else if (ratio > 0.5) gapEl.style.color = '#f39c12';
+            else gapEl.style.color = '#2ecc71';
+        }
+
+        function updateInsight(type) {
             const insight = document.getElementById('insight-text');
-            if (state.risk > 70) {
-                insight.textContent = "CRITICAL: The gap between technological capability and institutional control has grown dangerous. Ancient tribal instincts combined with modern weapons create existential risk. This mirrors our current predicament with nuclear weapons, AI, and climate change—technologies that could end civilization, governed by institutions designed for a simpler era, wielded by minds shaped for survival on the savanna.";
-            } else if (state.techLevel > 30 && params.adaptability < 40) {
-                insight.textContent = "Technology is outpacing institutional adaptation. When institutions can't evolve fast enough to govern new technologies, dangerous gaps emerge. Social media algorithms exploit our tribal instincts. Nuclear arsenals are controlled by political systems designed before the telegraph. AI develops faster than any regulatory framework can adapt.";
-            } else if (params.tribalism > 70) {
-                insight.textContent = "High tribalism is fragmenting society. Our brains evolved in groups of 50-150 people—everyone else was a potential threat. These same circuits now fire when we see political opponents, different nations, or competing ideologies. Technology amplifies these divisions through filter bubbles and algorithmic polarization.";
-            } else if (state.stability > 80 && state.risk < 30) {
-                insight.textContent = "Relative stability achieved through institutional strength and cooperation. This demonstrates that the Wilson Paradox isn't destiny—with sufficient institutional adaptation and managed technology, humanity can navigate the mismatch. The challenge is maintaining this balance as technology continues its exponential growth.";
+            if (type === 'collapse') {
+                insight.textContent = `Collapse #${state.resets}: Technology outpaced humanity's ability to govern it wisely. This mirrors historical collapses—the Bronze Age collapse, the fall of Rome, or more recently, how social media (technology) exploited tribal psychology (paleolithic emotions) faster than democratic institutions could adapt. Each reset is a civilization learning the hard way that power without wisdom is self-destructive.`;
+            } else if (type === 'running') {
+                insight.textContent = `Watch the gap between the curves. Technology (blue) grows exponentially while emotions (red) barely change and institutions (orange) struggle to keep pace. When the gap exceeds ${params.threshold}, society can no longer function—the tools are too powerful for the wisdom wielding them. Nuclear weapons, AI, genetic engineering, climate change—all examples of godlike technology in the hands of tribal apes governed by medieval systems.`;
             } else {
-                insight.textContent = "This simulation models the fundamental tension in human civilization. Our brains evolved for small tribal groups on the African savanna—wired for immediate threats, in-group loyalty, and status competition. Our institutions—governments, laws, economies—were largely designed in an era of horses, swords, and local communities. But our technology now gives us godlike powers: nuclear weapons, artificial intelligence, genetic engineering, and global communication networks. Watch as these three forces interact, and observe how the gap between emotional drives, institutional capacity, and technological power creates both opportunity and existential risk.";
+                insight.textContent = `Human emotional hardware is essentially frozen—our limbic system responds to social media the same way it responded to tribal conflicts 100,000 years ago. Our institutions (nations, laws, religions) were designed in the medieval period and adapt slowly through deliberation and consensus. But technology follows exponential curves, doubling in power every few years. The simulator shows what happens when these three curves diverge: eventually the gap becomes unsustainable and society "resets"—through war, collapse, or catastrophe.`;
             }
         }
 
@@ -860,89 +716,199 @@
             const height = canvas.height / window.devicePixelRatio;
 
             // Clear
-            ctx.fillStyle = '#0d0d1a';
+            ctx.fillStyle = '#0a0a14';
             ctx.fillRect(0, 0, width, height);
 
-            // Draw tech level ambient glow
-            const techGlow = Math.min(0.3, state.techLevel / 100);
-            const gradient = ctx.createRadialGradient(width/2, height/2, 0, width/2, height/2, width/2);
-            gradient.addColorStop(0, `rgba(52, 152, 219, ${techGlow})`);
-            gradient.addColorStop(1, 'transparent');
-            ctx.fillStyle = gradient;
-            ctx.fillRect(0, 0, width, height);
+            const padding = { top: 30, right: 30, bottom: 50, left: 60 };
+            const graphWidth = width - padding.left - padding.right;
+            const graphHeight = height - padding.top - padding.bottom;
 
-            // Draw institutions
-            state.institutions.forEach(inst => inst.draw(ctx));
-
-            // Draw connection lines between cooperating agents
-            ctx.strokeStyle = 'rgba(46, 204, 113, 0.2)';
+            // Draw grid
+            ctx.strokeStyle = 'rgba(255,255,255,0.1)';
             ctx.lineWidth = 1;
-            state.agents.forEach((a, i) => {
-                if (a.cooperation > 0.5) {
-                    state.agents.slice(i + 1).forEach(b => {
-                        if (b.tribe === a.tribe && b.cooperation > 0.5) {
-                            const dx = a.x - b.x;
-                            const dy = a.y - b.y;
-                            const dist = Math.sqrt(dx * dx + dy * dy);
-                            if (dist < 60) {
-                                ctx.beginPath();
-                                ctx.moveTo(a.x, a.y);
-                                ctx.lineTo(b.x, b.y);
-                                ctx.stroke();
-                            }
-                        }
-                    });
+
+            // Horizontal grid lines
+            for (let i = 0; i <= 5; i++) {
+                const y = padding.top + (graphHeight * i / 5);
+                ctx.beginPath();
+                ctx.moveTo(padding.left, y);
+                ctx.lineTo(width - padding.right, y);
+                ctx.stroke();
+            }
+
+            // Vertical grid lines
+            for (let i = 0; i <= 10; i++) {
+                const x = padding.left + (graphWidth * i / 10);
+                ctx.beginPath();
+                ctx.moveTo(x, padding.top);
+                ctx.lineTo(x, height - padding.bottom);
+                ctx.stroke();
+            }
+
+            // Axes labels
+            ctx.fillStyle = '#888';
+            ctx.font = '12px system-ui';
+
+            // Y-axis label
+            ctx.save();
+            ctx.translate(15, height / 2);
+            ctx.rotate(-Math.PI / 2);
+            ctx.textAlign = 'center';
+            ctx.fillText('Capability', 0, 0);
+            ctx.restore();
+
+            // X-axis label
+            ctx.textAlign = 'center';
+            ctx.fillText('Time (Years)', width / 2, height - 10);
+
+            // Calculate max value for scaling
+            let maxVal = 100;
+            if (state.history.technology.length > 0) {
+                maxVal = Math.max(
+                    Math.max(...state.history.technology),
+                    params.threshold + 20,
+                    100
+                );
+            }
+
+            // Function to convert data to canvas coordinates
+            function toCanvas(index, value) {
+                const x = padding.left + (index / Math.max(state.history.paleolithic.length - 1, 1)) * graphWidth;
+                const y = padding.top + graphHeight - (value / maxVal) * graphHeight;
+                return { x, y };
+            }
+
+            // Draw threshold line (dashed) - only if collapse is enabled
+            if (params.collapseEnabled && state.history.paleolithic.length > 0) {
+                const lowestLine = state.history.paleolithic[state.history.paleolithic.length - 1];
+                const thresholdY = padding.top + graphHeight - ((lowestLine + params.threshold) / maxVal) * graphHeight;
+
+                ctx.strokeStyle = '#e74c3c';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([10, 5]);
+                ctx.beginPath();
+                ctx.moveTo(padding.left, thresholdY);
+                ctx.lineTo(width - padding.right, thresholdY);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                // Threshold label
+                ctx.fillStyle = '#e74c3c';
+                ctx.font = '11px system-ui';
+                ctx.textAlign = 'right';
+                ctx.fillText('Collapse Zone', width - padding.right - 5, thresholdY - 5);
+            }
+
+            // Draw lines function
+            function drawLine(data, color, lineWidth = 3) {
+                if (data.length < 2) return;
+
+                ctx.strokeStyle = color;
+                ctx.lineWidth = lineWidth;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+
+                ctx.beginPath();
+                const start = toCanvas(0, data[0]);
+                ctx.moveTo(start.x, start.y);
+
+                for (let i = 1; i < data.length; i++) {
+                    const point = toCanvas(i, data[i]);
+                    ctx.lineTo(point.x, point.y);
                 }
-            });
+                ctx.stroke();
 
-            // Draw agents
-            state.agents.forEach(agent => agent.draw(ctx));
+                // Glow effect
+                ctx.strokeStyle = color.replace(')', ', 0.3)').replace('rgb', 'rgba');
+                ctx.lineWidth = lineWidth + 4;
+                ctx.beginPath();
+                ctx.moveTo(start.x, start.y);
+                for (let i = 1; i < data.length; i++) {
+                    const point = toCanvas(i, data[i]);
+                    ctx.lineTo(point.x, point.y);
+                }
+                ctx.stroke();
+            }
 
-            // Risk overlay
-            if (state.risk > 50) {
-                ctx.fillStyle = `rgba(231, 76, 60, ${(state.risk - 50) / 200})`;
-                ctx.fillRect(0, 0, width, height);
+            // Draw the three lines
+            drawLine(state.history.paleolithic, 'rgb(233, 69, 96)');
+            drawLine(state.history.medieval, 'rgb(243, 156, 18)');
+            drawLine(state.history.technology, 'rgb(52, 152, 219)');
+
+            // Draw current values as dots
+            if (state.history.paleolithic.length > 0) {
+                const lastIndex = state.history.paleolithic.length - 1;
+
+                function drawDot(value, color) {
+                    const point = toCanvas(lastIndex, value);
+                    ctx.beginPath();
+                    ctx.arc(point.x, point.y, 6, 0, Math.PI * 2);
+                    ctx.fillStyle = color;
+                    ctx.fill();
+                    ctx.strokeStyle = '#fff';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                }
+
+                drawDot(state.history.paleolithic[lastIndex], '#e94560');
+                drawDot(state.history.medieval[lastIndex], '#f39c12');
+                drawDot(state.history.technology[lastIndex], '#3498db');
+            }
+
+            // Y-axis scale markers
+            ctx.fillStyle = '#666';
+            ctx.font = '10px system-ui';
+            ctx.textAlign = 'right';
+            for (let i = 0; i <= 5; i++) {
+                const value = Math.round((maxVal * (5 - i)) / 5);
+                const y = padding.top + (graphHeight * i / 5);
+                ctx.fillText(value.toString(), padding.left - 10, y + 4);
+            }
+
+            // If no data yet, show placeholder curves
+            if (state.history.paleolithic.length === 0) {
+                ctx.globalAlpha = 0.3;
+                ctx.font = '14px system-ui';
+                ctx.fillStyle = '#fff';
+                ctx.textAlign = 'center';
+                ctx.fillText('Press "Simulate" to begin', width / 2, height / 2);
+                ctx.globalAlpha = 1;
             }
         }
 
         // Animation loop
-        function loop() {
-            update();
-            draw();
+        let lastTime = 0;
+        function loop(timestamp) {
+            if (timestamp - lastTime > 50) { // ~20fps for updates
+                if (state.running) {
+                    update();
+                }
+                draw();
+                lastTime = timestamp;
+            }
             requestAnimationFrame(loop);
         }
 
-        // Event listeners for sliders
-        const sliders = ['tribalism', 'fear', 'status', 'institution', 'adaptability', 'techgrowth', 'destructive'];
-        sliders.forEach(id => {
-            const slider = document.getElementById(id);
-            const label = document.getElementById(id + '-val');
-            slider.addEventListener('input', () => {
-                params[id] = parseInt(slider.value);
-                label.textContent = slider.value + '%';
-            });
-        });
-
         // Button handlers
-        document.getElementById('start-btn').addEventListener('click', () => {
-            if (state.stability <= 0) {
-                init();
+        document.getElementById('simulate-btn').addEventListener('click', () => {
+            if (state.history.paleolithic.length === 0) {
+                // Initialize with starting points
+                state.history.paleolithic.push(paleolithicValue);
+                state.history.medieval.push(medievalValue);
+                state.history.technology.push(technologyValue);
             }
             state.running = !state.running;
-            document.getElementById('start-btn').textContent = state.running ? 'Pause' : 'Start';
+            document.getElementById('simulate-btn').textContent = state.running ? 'Pause' : 'Simulate';
+            if (state.running) {
+                updateInsight('running');
+            }
         });
 
-        document.getElementById('reset-btn').addEventListener('click', () => {
-            state.running = false;
-            init();
-            document.getElementById('start-btn').textContent = 'Start';
-            document.getElementById('event-log').innerHTML = '';
-            logEvent('Simulation reset', 'neutral');
-        });
+        document.getElementById('reset-btn').addEventListener('click', resetSimulation);
 
-        // Initialize and start
-        init();
-        loop();
+        // Start
+        draw();
+        requestAnimationFrame(loop);
     </script>
 </body>
 </html>
