@@ -351,6 +351,153 @@
             font-size: 0.85rem;
             color: #ccc;
         }
+
+        /* Scenario Presets */
+        .presets-bar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .preset-btn {
+            padding: 8px 12px;
+            font-size: 0.75rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #ccc;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex: 0 0 auto;
+        }
+
+        .preset-btn:hover {
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        .preset-btn.active {
+            background: rgba(52, 152, 219, 0.3);
+            border-color: #3498db;
+            color: #3498db;
+        }
+
+        /* Interventions */
+        .interventions {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .intervention-btn {
+            flex: 1;
+            padding: 10px 8px;
+            font-size: 0.7rem;
+            background: rgba(46, 204, 113, 0.2);
+            border: 1px solid rgba(46, 204, 113, 0.4);
+            color: #2ecc71;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .intervention-btn:hover {
+            background: rgba(46, 204, 113, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .intervention-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .intervention-btn.wisdom {
+            background: rgba(155, 89, 182, 0.2);
+            border-color: rgba(155, 89, 182, 0.4);
+            color: #9b59b6;
+        }
+
+        .intervention-btn.wisdom:hover {
+            background: rgba(155, 89, 182, 0.3);
+        }
+
+        /* Advanced Metrics */
+        .metrics-panel {
+            background: rgba(0,0,0,0.3);
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .metrics-panel h4 {
+            font-size: 0.8rem;
+            color: #888;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .metric-row:last-child {
+            border-bottom: none;
+        }
+
+        .metric-name {
+            font-size: 0.8rem;
+            color: #aaa;
+        }
+
+        .metric-val {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .metric-val.danger { color: #e74c3c; }
+        .metric-val.warning { color: #f39c12; }
+        .metric-val.safe { color: #2ecc71; }
+        .metric-val.neutral { color: #3498db; }
+
+        /* Intervention markers on graph */
+        .intervention-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: rgba(46, 204, 113, 0.95);
+            padding: 20px 40px;
+            border-radius: 15px;
+            text-align: center;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+
+        .intervention-popup.wisdom-popup {
+            background: rgba(155, 89, 182, 0.95);
+        }
+
+        .intervention-popup.show {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .intervention-popup h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .intervention-popup p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
     </style>
 </head>
 <body>
@@ -363,6 +510,14 @@
 
         <div class="main-content">
             <div class="graph-container">
+                <div class="presets-bar">
+                    <button class="preset-btn active" data-preset="default">Default</button>
+                    <button class="preset-btn" data-preset="industrial">Industrial Rev</button>
+                    <button class="preset-btn" data-preset="nuclear">Nuclear Age</button>
+                    <button class="preset-btn" data-preset="ai">AI Era</button>
+                    <button class="preset-btn" data-preset="optimistic">Optimistic</button>
+                    <button class="preset-btn" data-preset="dystopian">Dystopian</button>
+                </div>
                 <div class="graph-header">
                     <div class="graph-title">Capability Over Time</div>
                     <div class="time-display">Year: <span id="current-year">0</span></div>
@@ -384,6 +539,14 @@
                     <div class="legend-item">
                         <div class="legend-line legend-threshold"></div>
                         <span>Collapse Threshold</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-line" style="background: #2ecc71"></div>
+                        <span>Institutional Leap</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-line" style="background: #9b59b6"></div>
+                        <span>Wisdom Boost</span>
                     </div>
                 </div>
             </div>
@@ -446,6 +609,11 @@
                     <button class="btn-secondary" id="reset-btn">Reset</button>
                 </div>
 
+                <div class="interventions">
+                    <button class="intervention-btn" id="institutional-leap" disabled>Institutional Leap</button>
+                    <button class="intervention-btn wisdom" id="wisdom-boost" disabled>Wisdom Breakthrough</button>
+                </div>
+
                 <div class="speed-control">
                     <span>Speed:</span>
                     <input type="range" id="speed" min="1" max="10" value="5">
@@ -470,6 +638,30 @@
                         <div class="stat-label">Years Survived</div>
                     </div>
                 </div>
+
+                <div class="metrics-panel">
+                    <h4>Advanced Metrics</h4>
+                    <div class="metric-row">
+                        <span class="metric-name">Survival Probability</span>
+                        <span class="metric-val safe" id="survival-prob">100%</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-name">Time to Collapse</span>
+                        <span class="metric-val neutral" id="time-to-collapse">--</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-name">Gap Velocity</span>
+                        <span class="metric-val neutral" id="gap-velocity">0/yr</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-name">Wisdom Deficit</span>
+                        <span class="metric-val safe" id="wisdom-deficit">0</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-name">Interventions Used</span>
+                        <span class="metric-val neutral" id="interventions-used">0</span>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -484,6 +676,11 @@
     <div class="collapse-alert" id="collapse-alert">
         <h2>SOCIETAL COLLAPSE</h2>
         <p>The gap between capability and wisdom grew too large.</p>
+    </div>
+
+    <div class="intervention-popup" id="intervention-popup">
+        <h3 id="intervention-title">Institutional Leap!</h3>
+        <p id="intervention-desc">Global cooperation breakthrough</p>
     </div>
 
     <script>
@@ -511,10 +708,62 @@
             maxGap: 0,
             yearsSurvived: 0,
             bestRun: 0,
+            interventionsUsed: 0,
+            lastGap: 0,
+            gapVelocity: 0,
+            institutionalBoost: 0,
+            wisdomBoost: 0,
             history: {
                 paleolithic: [],
                 medieval: [],
                 technology: []
+            },
+            interventionMarkers: []
+        };
+
+        // Scenario Presets
+        const presets = {
+            default: {
+                paleoRate: 0.01,
+                medievalRate: 0.5,
+                techRate: 2.0,
+                threshold: 50,
+                description: "Standard parameters showing the typical divergence pattern"
+            },
+            industrial: {
+                paleoRate: 0.01,
+                medievalRate: 0.8,
+                techRate: 1.5,
+                threshold: 40,
+                description: "Industrial Revolution: moderate tech growth, some institutional adaptation"
+            },
+            nuclear: {
+                paleoRate: 0.01,
+                medievalRate: 0.4,
+                techRate: 2.5,
+                threshold: 35,
+                description: "Nuclear Age: rapid weapons tech, struggling international institutions"
+            },
+            ai: {
+                paleoRate: 0.01,
+                medievalRate: 0.3,
+                techRate: 4.0,
+                threshold: 60,
+                description: "AI Era: exponential tech acceleration, institutions can't keep pace"
+            },
+            optimistic: {
+                paleoRate: 0.05,
+                medievalRate: 1.5,
+                techRate: 1.8,
+                threshold: 80,
+                description: "Optimistic: improved education, strong global cooperation, measured tech growth"
+            },
+            dystopian: {
+                paleoRate: 0.01,
+                medievalRate: 0.2,
+                techRate: 5.0,
+                threshold: 30,
+                description: "Dystopian: unchecked tech growth, crumbling institutions, tribal regression"
             }
         };
 
@@ -574,16 +823,152 @@
 
         // Calculate values at a given year
         function calculateValues(year) {
-            // Paleolithic: nearly flat, very slow linear growth
-            const paleo = 10 + (year * params.paleoRate * 0.1);
+            // Paleolithic: nearly flat, very slow linear growth + wisdom boost
+            const paleo = 10 + (year * params.paleoRate * 0.1) + state.wisdomBoost;
 
-            // Medieval: slow linear/logarithmic growth
-            const medieval = 10 + (year * params.medievalRate * 0.3) + Math.log(year + 1) * params.medievalRate * 2;
+            // Medieval: slow linear/logarithmic growth + institutional boost
+            const medieval = 10 + (year * params.medievalRate * 0.3) + Math.log(year + 1) * params.medievalRate * 2 + state.institutionalBoost;
 
             // Technology: exponential growth
             const tech = 10 * Math.pow(1 + (params.techRate * 0.01), year * 0.1);
 
             return { paleo, medieval, tech };
+        }
+
+        // Apply preset
+        function applyPreset(presetName) {
+            const preset = presets[presetName];
+            if (!preset) return;
+
+            params.paleoRate = preset.paleoRate;
+            params.medievalRate = preset.medievalRate;
+            params.techRate = preset.techRate;
+            params.threshold = preset.threshold;
+
+            // Update sliders
+            document.getElementById('paleo-rate').value = preset.paleoRate * 100;
+            document.getElementById('paleo-rate-val').textContent = preset.paleoRate.toFixed(2) + 'x';
+            document.getElementById('medieval-rate').value = preset.medievalRate * 100;
+            document.getElementById('medieval-rate-val').textContent = preset.medievalRate.toFixed(2) + 'x';
+            document.getElementById('tech-rate').value = preset.techRate * 100;
+            document.getElementById('tech-rate-val').textContent = preset.techRate.toFixed(2) + 'x';
+            document.getElementById('threshold').value = preset.threshold;
+            document.getElementById('threshold-val').textContent = preset.threshold;
+
+            // Update active button
+            document.querySelectorAll('.preset-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`[data-preset="${presetName}"]`).classList.add('active');
+
+            // Update insight with preset description
+            document.getElementById('insight-text').textContent = preset.description + " — Adjust parameters or press Simulate to see how this scenario unfolds.";
+        }
+
+        // Trigger intervention
+        function triggerIntervention(type) {
+            if (!state.running) return;
+
+            const popup = document.getElementById('intervention-popup');
+            const title = document.getElementById('intervention-title');
+            const desc = document.getElementById('intervention-desc');
+
+            if (type === 'institutional') {
+                state.institutionalBoost += 15;
+                title.textContent = "Institutional Leap!";
+                desc.textContent = "Global cooperation treaty signed";
+                popup.classList.remove('wisdom-popup');
+            } else {
+                state.wisdomBoost += 10;
+                title.textContent = "Wisdom Breakthrough!";
+                desc.textContent = "Collective consciousness shift";
+                popup.classList.add('wisdom-popup');
+            }
+
+            state.interventionsUsed++;
+            state.interventionMarkers.push({
+                year: state.year,
+                type: type,
+                index: state.history.paleolithic.length - 1
+            });
+
+            // Show popup
+            popup.classList.add('show');
+            setTimeout(() => popup.classList.remove('show'), 1500);
+
+            updateMetrics();
+        }
+
+        // Calculate advanced metrics
+        function calculateMetrics() {
+            const values = calculateValues(state.year);
+            const gap1 = Math.abs(values.tech - values.paleo);
+            const gap2 = Math.abs(values.tech - values.medieval);
+            const currentGap = Math.max(gap1, gap2);
+
+            // Gap velocity (change per year)
+            state.gapVelocity = currentGap - state.lastGap;
+            state.lastGap = currentGap;
+
+            // Wisdom deficit (how much institutions lag behind tech)
+            const wisdomDeficit = Math.max(0, values.tech - values.medieval);
+
+            // Survival probability (based on gap ratio to threshold)
+            let survivalProb = 100;
+            if (params.collapseEnabled) {
+                const ratio = currentGap / params.threshold;
+                survivalProb = Math.max(0, Math.min(100, (1 - Math.pow(ratio, 2)) * 100));
+            }
+
+            // Time to collapse estimation
+            let timeToCollapse = Infinity;
+            if (params.collapseEnabled && state.gapVelocity > 0) {
+                const remainingGap = params.threshold - currentGap;
+                timeToCollapse = Math.max(0, Math.round(remainingGap / state.gapVelocity));
+            }
+
+            return {
+                currentGap,
+                survivalProb,
+                timeToCollapse,
+                gapVelocity: state.gapVelocity,
+                wisdomDeficit
+            };
+        }
+
+        // Update metrics display
+        function updateMetrics() {
+            const metrics = calculateMetrics();
+
+            // Survival probability
+            const survivalEl = document.getElementById('survival-prob');
+            survivalEl.textContent = Math.round(metrics.survivalProb) + '%';
+            survivalEl.className = 'metric-val ' + (metrics.survivalProb > 70 ? 'safe' : metrics.survivalProb > 40 ? 'warning' : 'danger');
+
+            // Time to collapse
+            const ttcEl = document.getElementById('time-to-collapse');
+            if (!params.collapseEnabled) {
+                ttcEl.textContent = 'Disabled';
+                ttcEl.className = 'metric-val neutral';
+            } else if (metrics.timeToCollapse === Infinity || metrics.gapVelocity <= 0) {
+                ttcEl.textContent = 'Stable';
+                ttcEl.className = 'metric-val safe';
+            } else {
+                ttcEl.textContent = metrics.timeToCollapse + ' yrs';
+                ttcEl.className = 'metric-val ' + (metrics.timeToCollapse > 100 ? 'safe' : metrics.timeToCollapse > 30 ? 'warning' : 'danger');
+            }
+
+            // Gap velocity
+            const gvEl = document.getElementById('gap-velocity');
+            const gvDisplay = metrics.gapVelocity >= 0 ? '+' + metrics.gapVelocity.toFixed(2) : metrics.gapVelocity.toFixed(2);
+            gvEl.textContent = gvDisplay + '/yr';
+            gvEl.className = 'metric-val ' + (metrics.gapVelocity <= 0 ? 'safe' : metrics.gapVelocity < 0.5 ? 'warning' : 'danger');
+
+            // Wisdom deficit
+            const wdEl = document.getElementById('wisdom-deficit');
+            wdEl.textContent = Math.round(metrics.wisdomDeficit);
+            wdEl.className = 'metric-val ' + (metrics.wisdomDeficit < 20 ? 'safe' : metrics.wisdomDeficit < 40 ? 'warning' : 'danger');
+
+            // Interventions used
+            document.getElementById('interventions-used').textContent = state.interventionsUsed;
         }
 
         // Update simulation
@@ -629,6 +1014,7 @@
             }
 
             updateUI();
+            updateMetrics();
         }
 
         function triggerCollapse() {
@@ -664,18 +1050,27 @@
             state.resets = 0;
             state.maxGap = 0;
             state.yearsSurvived = 0;
+            state.interventionsUsed = 0;
+            state.lastGap = 0;
+            state.gapVelocity = 0;
+            state.institutionalBoost = 0;
+            state.wisdomBoost = 0;
             state.history = {
                 paleolithic: [],
                 medieval: [],
                 technology: []
             };
+            state.interventionMarkers = [];
 
             paleolithicValue = 10;
             medievalValue = 10;
             technologyValue = 10;
 
             document.getElementById('simulate-btn').textContent = 'Simulate';
+            document.getElementById('institutional-leap').disabled = true;
+            document.getElementById('wisdom-boost').disabled = true;
             updateUI();
+            updateMetrics();
             draw();
             updateInsight('default');
         }
@@ -835,6 +1230,34 @@
             drawLine(state.history.medieval, 'rgb(243, 156, 18)');
             drawLine(state.history.technology, 'rgb(52, 152, 219)');
 
+            // Draw intervention markers
+            state.interventionMarkers.forEach(marker => {
+                if (marker.index < state.history.paleolithic.length) {
+                    const x = padding.left + (marker.index / Math.max(state.history.paleolithic.length - 1, 1)) * graphWidth;
+                    const color = marker.type === 'institutional' ? '#2ecc71' : '#9b59b6';
+
+                    // Vertical line
+                    ctx.strokeStyle = color;
+                    ctx.lineWidth = 2;
+                    ctx.setLineDash([5, 3]);
+                    ctx.beginPath();
+                    ctx.moveTo(x, padding.top);
+                    ctx.lineTo(x, height - padding.bottom);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    // Diamond marker
+                    ctx.fillStyle = color;
+                    ctx.beginPath();
+                    ctx.moveTo(x, padding.top + 10);
+                    ctx.lineTo(x + 6, padding.top + 16);
+                    ctx.lineTo(x, padding.top + 22);
+                    ctx.lineTo(x - 6, padding.top + 16);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+            });
+
             // Draw current values as dots
             if (state.history.paleolithic.length > 0) {
                 const lastIndex = state.history.paleolithic.length - 1;
@@ -899,6 +1322,11 @@
             }
             state.running = !state.running;
             document.getElementById('simulate-btn').textContent = state.running ? 'Pause' : 'Simulate';
+
+            // Enable/disable intervention buttons
+            document.getElementById('institutional-leap').disabled = !state.running;
+            document.getElementById('wisdom-boost').disabled = !state.running;
+
             if (state.running) {
                 updateInsight('running');
             }
@@ -906,8 +1334,26 @@
 
         document.getElementById('reset-btn').addEventListener('click', resetSimulation);
 
+        // Preset handlers
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                applyPreset(btn.dataset.preset);
+                resetSimulation();
+            });
+        });
+
+        // Intervention handlers
+        document.getElementById('institutional-leap').addEventListener('click', () => {
+            triggerIntervention('institutional');
+        });
+
+        document.getElementById('wisdom-boost').addEventListener('click', () => {
+            triggerIntervention('wisdom');
+        });
+
         // Start
         draw();
+        updateMetrics();
         requestAnimationFrame(loop);
     </script>
 </body>
